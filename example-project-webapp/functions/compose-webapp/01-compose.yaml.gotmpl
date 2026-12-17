@@ -1,0 +1,50 @@
+# code: language=yaml
+# yaml-language-server: $schema=../../schemas/json/index.schema.json
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    gotemplating.fn.crossplane.io/composition-resource-name: deployment
+  name: {{ $xr.metadata.name }}
+  namespace: {{ $xr.metadata.namespace }}
+  labels:
+    app.kubernetes.io/name: {{ $xr.metadata.name }}
+spec:
+  replicas: {{ $xr.spec.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $xr.metadata.name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $xr.metadata.name }}
+    spec:
+      containers:
+      - name: {{ $xr.metadata.name }}
+        image: {{ $xr.spec.image }}
+        ports:
+#{{- range $p := $xr.spec.ports }}
+        - containerPort: {{ $p }}
+#{{- end }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    gotemplating.fn.crossplane.io/composition-resource-name: service
+  name: {{ $xr.metadata.name }}
+  namespace: {{ $xr.metadata.namespace }}
+  labels:
+    app.kubernetes.io/name: {{ $xr.metadata.name }}
+spec:
+  selector:
+    app.kubernetes.io/name: {{ $xr.metadata.name }}
+  ports:
+#{{- range $p := $xr.spec.ports }}
+  - protocol: TCP
+    port: {{ $p }}
+    targetPort: {{ $p }}
+#{{- end }}

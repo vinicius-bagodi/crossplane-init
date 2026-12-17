@@ -1,0 +1,7 @@
+{
+  "packages": {
+    "fs://apis": "526cc54a173babc32285a65ed19f19cf84651e2b365be1c5512566367930ef35",
+    "k8s://v1.35.0": "v1.35.0",
+    "xpkg://xpkg.crossplane.io/crossplane-contrib/function-auto-ready:v0.7.5": "sha256:28feeeb3309b63657bb37b1de32956ebf963f44d3bc71a0ce7d042b4a127ec6b"
+  }
+}
